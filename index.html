@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sunrise PG Demo</title>
+<style>
+body{margin:0; font-family:Arial,sans-serif; background:#f5f7fa;}
+
+/* HERO SLIDER */
+.hero-slider{
+  position:relative; height:80vh; overflow:hidden;
+}
+.hero-slider .slide{
+  position:absolute; top:0; left:0; width:100%; height:100%;
+  background-size:cover; background-position:center;
+  opacity:0; transition:opacity 1s ease-in-out;
+}
+.hero-slider .slide.active{opacity:1;}
+.hero-text{
+  position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+  color:white; text-align:center; z-index:10;
+}
+.hero-text h1{font-size:48px;margin:0;}
+.hero-text p{font-size:20px;margin:10px 0;}
+.btn{padding:12px 25px;margin:10px 5px;border:none;border-radius:25px;background:#ff6b00;color:white;text-decoration:none;cursor:pointer;}
+.btn:hover{background:#e85d00;}
+
+/* SECTION */
+.section{padding:50px 10%;}
+.section h2{text-align:center;margin-bottom:30px;}
+
+/* ROOM CARDS */
+.rooms{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:20px;}
+.room-card{background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); padding:15px;}
+.room-card h3{text-align:center;}
+.room-gallery img{width:100%; height:200px; object-fit:cover; border-radius:8px; display:none;}
+.room-gallery img.active{display:block;}
+.room-thumbs{display:flex; justify-content:center; margin-top:10px;}
+.room-thumbs img{width:60px; height:50px; object-fit:cover; margin:0 5px; cursor:pointer; border-radius:5px; border:2px solid transparent;}
+.room-thumbs img:hover{border:2px solid #ff6b00;}
+
+/* FACILITIES */
+.facilities{display:flex; justify-content:center; flex-wrap:wrap; gap:15px; margin-bottom:20px;}
+.facilities button{padding:10px 20px; cursor:pointer; border-radius:20px; border:none; background:#ff6b00; color:white;}
+.facilities button:hover{background:#e85d00;}
+.facility-gallery img{width:100%; max-width:400px; border-radius:10px; display:none; margin:auto;}
+.facility-gallery img.active{display:block;}
+
+/* CONTACT */
+.contact{background:#222; color:white; text-align:center; padding:40px;}
+</style>
+</head>
+<body>
+
+<!-- HERO SLIDER -->
+<div class="hero-slider">
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1560448204-e02f11c3d0e2')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1505691938895-1758d7feb511')"></div>
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1522708323590-d24dbb6b0267')"></div>
+</div>
+<div class="hero-text">
+  <h1>Sunrise PG</h1>
+  <p>Comfortable Stay Near IT Park</p>
+  <a class="btn" href="tel:9999999999">Call Now</a>
+  <a class="btn" href="#">WhatsApp</a>
+</div>
+
+<!-- ROOM OPTIONS -->
+<div class="section">
+<h2>Room Options</h2>
+<div class="rooms">
+
+<!-- 1 Sharing -->
+<div class="room-card">
+<h3>1 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" class="active">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+</div>
+<div class="room-thumbs">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" onclick="showRoomImage(this)">
+</div>
+<p>Attached Bathroom<br>Study Table<br>WiFi Included</p>
+<p><b>Starting ₹9000 / month</b></p>
+</div>
+
+<!-- 2 Sharing -->
+<div class="room-card">
+<h3>2 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" class="active">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+</div>
+<div class="room-thumbs">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" onclick="showRoomImage(this)">
+</div>
+<p>Spacious Room<br>Wardrobe<br>Daily Cleaning</p>
+<p><b>Starting ₹6500 / month</b></p>
+</div>
+
+<!-- 3 Sharing -->
+<div class="room-card">
+<h3>3 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" class="active">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+</div>
+<div class="room-thumbs">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" onclick="showRoomImage(this)">
+</div>
+<p>Affordable Stay<br>WiFi<br>Power Backup</p>
+<p><b>Starting ₹5000 / month</b></p>
+</div>
+
+<!-- 4 Sharing -->
+<div class="room-card">
+<h3>4 Sharing Room</h3>
+<div class="room-gallery">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" class="active">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+</div>
+<div class="room-thumbs">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511" onclick="showRoomImage(this)">
+<img src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267" onclick="showRoomImage(this)">
+</div>
+<p>Budget Friendly<br>Large Space</p>
+<p><b>Starting ₹4000 / month</b></p>
+</div>
+
+</div>
+</div>
+
+<!-- FACILITIES -->
+<div class="section">
+<h2>Facilities</h2>
+<div class="facilities">
+<button onclick="showFacility('gym')">Gym</button>
+<button onclick="showFacility('kitchen')">Kitchen</button>
+<button onclick="showFacility('bathroom')">Bathroom</button>
+</div>
+<div class="facility-gallery">
+<img id="gym" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2" class="active">
+<img id="gym2" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+<img id="kitchen" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+<img id="kitchen2" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267">
+<img id="bathroom" src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2">
+<img id="bathroom2" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85">
+</div>
+</div>
+
+<!-- CONTACT -->
+<div class="contact">
+<h2>Book Your Stay Today</h2>
+<p>Call or WhatsApp for Availability</p>
+<a class="btn" href="tel:9999999999">Call Now</a>
+<a class="btn" href="#">WhatsApp</a>
+</div>
+
+<script>
+// HERO SLIDER
+let slides = document.querySelectorAll('.hero-slider .slide');
+let currentSlide = 0;
+function nextSlide(){ slides[currentSlide].classList.remove('active'); currentSlide=(currentSlide+1)%slides.length; slides[currentSlide].classList.add('active');}
+setInterval(nextSlide, 3000);
+
+// ROOM IMAGE SWITCH
+function showRoomImage(thumbnail){
+  let card = thumbnail.closest('.room-card');
+  let imgs = card.querySelectorAll('.room-gallery img');
+  let index = Array.from(thumbnail.parentNode.children).indexOf(thumbnail);
+  imgs.forEach(img=>img.classList.remove('active'));
+  imgs[index].classList.add('active');
+}
+
+// FACILITY IMAGE SWITCH
+function showFacility(fac){
+  let all = document.querySelectorAll('.facility-gallery img');
+  all.forEach(img=>img.classList.remove('active'));
+  if(fac=='gym'){document.getElementById('gym').classList.add('active'); document.getElementById('gym2').classList.add('active');}
+  if(fac=='kitchen'){document.getElementById('kitchen').classList.add('active'); document.getElementById('kitchen2').classList.add('active');}
+  if(fac=='bathroom'){document.getElementById('bathroom').classList.add('active'); document.getElementById('bathroom2').classList.add('active');}
+}
+</script>
+
+</body>
+</html>
